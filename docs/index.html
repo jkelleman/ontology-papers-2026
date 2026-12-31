@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Ontology papers 2026</title>
-<meta name="claude:search" content="A searchable map of 535 research papers from 2026, nearly all with ontology in the title. Each paper is a square on a blue board, grouped by the job its ontology does, such as guiding agents or checking work. Search, filter by field, save papers and copy a reading list. Also known as a literature map or paper explorer.">
+<meta name="claude:search" content="A searchable map of 554 research papers from 2026, nearly all with ontology in the title. Each paper is a square on a blue board, grouped by the job its ontology does, such as guiding agents or checking work. Search, filter by field, save papers and copy a reading list. Also known as a literature map or paper explorer.">
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0d1440);--ink:light-dark(#141b4d,#eef0ff);--soft:light-dark(#4d5480,#b4bbea);--line:light-dark(#d5d9f0,#343d7d);--blue:light-dark(#2436c7,#1b2a9e);--link:light-dark(#2436c7,#aab6ff);--hi:#ffe45c;--hiInk:#141b4d}
@@ -30,7 +30,7 @@ a{color:var(--link)}
 </style>
 <header class="top"><div class="w">
 <h1>What job does the ontology do?</h1>
-<p>An ontology is a shared map of what things are and how they relate. Most of these 535 papers from 2026 put one to work. Describing a field is the most common job, with 106 papers. Another 58 guide AI agents, and 32 use an ontology to check the work.</p>
+<p>An ontology is a shared map of what things are and how they relate. Most of these 554 papers from 2026 put one to work. Describing a field is the most common job, with 111 papers. Another 62 guide AI agents, and 32 use an ontology to check the work.</p>
 <div id="board"></div>
 <p id="tip" aria-live="polite">Select a job to filter the list. On a wide screen, each square is a paper you can jump to.</p>
 </div></header>
@@ -61,7 +61,7 @@ a{color:var(--link)}
 </main>
 <style>.about{background:light-dark(#e9ecff,#151e5c);margin-top:48px;padding:40px 0}.about .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}.about h2{font-size:24px}.about p{margin:8px 0}</style>
 <footer class="about"><div class="w">
-<div><h2>What’s included</h2><p>Through October 23, 2026, this covers every arXiv paper we could match with “ontolog” in the title, using a public copy of arXiv’s records.</p><p>It also covers journal papers indexed in PubMed with “ontology” or “ontologies” in the title, which lean toward health and biology. We skipped “gene ontology” titles, entries with no abstract, letters, and papers where the word was incidental.</p><p>After October 23, arXiv coverage is partial. Those papers come from the Lacuna research index, which focuses on AI, so don’t compare late months with earlier ones. A few papers come from conferences, and one is here because Yu’s article cites it.</p></div>
+<div><h2>What’s included</h2><p>As of December 30, 2026, this covers the arXiv papers from 2026 that we could match with “ontology” or a close variant in the title. We used a public copy of arXiv’s records and arXiv’s own search.</p><p>It also covers journal papers indexed in PubMed with “ontology” or “ontologies” in the title, which lean toward health and biology. We skipped “gene ontology” titles, entries with no abstract, letters, and papers where the word was incidental.</p><p>A few papers come from conferences, and one is here because Yu’s article cites it.</p></div>
 <div><h2>How papers are tagged</h2><p>Claude wrote the tags and summaries from abstracts and short index descriptions, not from the full papers. Each paper gets one main job and one field, though many could fit two. Read the paper before you cite it.</p><p>“Code found” means a public repository turned up. Others may have code too.</p></div>
 <div><h2>Where the idea came from</h2><p>This map responds to Joshua Yu’s article, <a href="https://medium.com/@yu-joshua/the-ontology-renaissance-a-review-of-ontology-research-in-2026-9b8999ac9d78">The Ontology Renaissance</a>. The nine groups are our own. “Asks what exists” holds papers that use the word in its older, philosophical sense. The 11 papers his article references carry a filter of their own.</p></div>
 </div></footer>
@@ -77,7 +77,7 @@ const mon=m=>m.length>4?new Date(+m.slice(0,4),m.slice(5)-1,1).toLocaleDateStrin
 const hit=p=>(!S.j||p.job===S.j)&&(!S.f||p.field===S.f)&&(!S.o||p.source===S.o)&&(!S.yu||p.in_review)&&(!S.code||p.code)&&(!S.sv||S.saved.includes(p.id))&&S.q.toLowerCase().split(/\s+/).every(w=>(p.title+' '+p.summary+' '+F[p.field]+' '+p.venue).toLowerCase().includes(w));
 const reset=()=>Object.assign(S,{q:'',f:'',o:'',j:'',yu:false,code:false,sv:false});
 function board(){$('board').replaceChildren(...Object.keys(J).sort((a,b)=>A.filter(p=>p.job===b).length-A.filter(p=>p.job===a).length).map(j=>{const ps=A.filter(p=>p.job===j);
- const b=el('button',{onclick(){S.j=S.j===j?'':j;history.replaceState(null,'','#'+(S.j||'all'));draw()}},el('span',{textContent:J[j][0]}),el('span',{textContent:ps.length}),Object.assign(el('i'),{style:`width:${ps.length/1.06}%`}));b.dataset.j=j;
+ const b=el('button',{onclick(){S.j=S.j===j?'':j;history.replaceState(null,'','#'+(S.j||'all'));draw()}},el('span',{textContent:J[j][0]}),el('span',{textContent:ps.length}),Object.assign(el('i'),{style:`width:${100*ps.length/Math.max(...Object.keys(J).map(k=>A.filter(p=>p.job===k).length))}%`}));b.dataset.j=j;
  return el('div',{className:'row'},b,el('div',{className:'dots'},...ps.map(p=>{const d=el('button',{title:p.title,onmouseenter(){$('tip').textContent=p.title},onfocus(){$('tip').textContent=p.title},onclick(){go(p)}});d.setAttribute('aria-label',p.title);d.dataset.id=p.id;return d})))}))}
 function go(p){if(!hit(p)){reset();draw()}const at=shown.indexOf(p);if(at>=lim){lim=at+10;draw(1)}document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));const c=[...document.querySelectorAll('.p')].find(e=>e.dataset.id===p.id);c.classList.add('now');c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
 function card(p){const s=el('button',{onclick(){S.saved=S.saved.includes(p.id)?S.saved.filter(i=>i!==p.id):[...S.saved,p.id];if(S.sv)draw();else{mark();keep()}}});const mark=()=>{const o=S.saved.includes(p.id);s.textContent=o?'Saved':'Save';s.setAttribute('aria-pressed',o);s.setAttribute('aria-label',(o?'Remove from saved: ':'Save: ')+p.title);$('sv').textContent=`Saved (${S.saved.length})`};mark();
