@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ontology papers 2026</title>
+<meta name="claude:search" content="A searchable map of 535 research papers from 2026, nearly all with ontology in the title. Each paper is a square on a blue board, grouped by the job its ontology does, such as guiding agents or checking work. Search, filter by field, save papers and copy a reading list. Also known as a literature map or paper explorer.">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0d1440);--ink:light-dark(#141b4d,#eef0ff);--soft:light-dark(#4d5480,#b4bbea);--line:light-dark(#d5d9f0,#343d7d);--blue:light-dark(#2436c7,#1b2a9e);--link:light-dark(#2436c7,#aab6ff);--hi:#ffe45c;--hiInk:#141b4d}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+.w{max-width:1160px;margin:auto;padding-inline:20px}
+h1,h2,h3{line-height:1.1;font-weight:600;margin:0;text-wrap:balance}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--hi);outline-offset:2px;box-shadow:0 0 0 2px var(--hiInk)}
+a{color:var(--link)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+.top{background-color:var(--blue);color:#fff;padding:40px 0 36px;background-image:linear-gradient(#ffffff12 1px,transparent 1px),linear-gradient(90deg,#ffffff12 1px,transparent 1px);background-size:28px 28px}
+.top h1{font-size:clamp(32px,6vw,52px)}.top p{max-width:62ch;margin:14px 0 26px;font-size:17px}
+.row{display:grid;grid-template-columns:230px minmax(0,1fr);gap:4px 18px;align-items:center;padding:5px 0}
+.row>button{background:none;border:0;color:#fff;text-align:start;min-height:44px;padding:4px 8px;border-radius:6px;font-weight:500;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.row>button:hover{background:#ffffff22}.row>button[aria-pressed=true]{background:var(--hi);color:var(--hiInk)}
+.dots{display:flex;flex-wrap:wrap}.row i{display:none}
+.dots button{width:24px;height:24px;border:2px solid transparent;border-radius:5px;background:#fff padding-box;padding:0;transition:opacity .2s}
+.dots button.off{opacity:.2}.dots button.on{background-color:var(--hi)}
+.dots button:hover{outline:3px solid var(--hi)}
+@media(max-width:700px){.row{grid-template-columns:minmax(0,1fr);padding:2px 0}.dots{display:none}.row>button{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:6px 8px;width:100%}.row i{display:block;height:8px;border-radius:4px;background:currentColor;grid-column:1/-1}}
+#tip{min-height:3.1em;margin:14px 0 0;font-size:15px}
+</style>
+<header class="top"><div class="w">
+<h1>What job does the ontology do?</h1>
+<p>An ontology is a shared map of what things are and how they relate. Most of these 535 papers from 2026 put one to work. Describing a field is the most common job, with 106 papers. Another 58 guide AI agents, and 32 use an ontology to check the work.</p>
+<div id="board"></div>
+<p id="tip" aria-live="polite">Select a job to filter the list. On a wide screen, each square is a paper you can jump to.</p>
+</div></header>
+<style>
+.tools{display:grid;grid-template-columns:minmax(0,2fr) repeat(3,minmax(0,1fr));gap:12px;padding-top:28px}
+.tools label{font-size:14px;font-weight:500;display:grid;gap:4px}
+.tools input,.tools select{height:46px;border:1px solid var(--soft);border-radius:6px;background:var(--bg);padding:0 12px;width:100%}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.chips button,.p button{min-height:44px;border:1px solid var(--soft);border-radius:6px;background:none;padding:0 14px}
+.chips button[aria-pressed=true],.p button[aria-pressed=true]{background:var(--hi);color:var(--hiInk);border-color:var(--hiInk)}
+.bar{border-block:1px solid var(--line);padding:12px 0}.bar b{font-size:20px}.bar span{color:var(--soft)}
+@media(max-width:700px){.tools{grid-template-columns:1fr 1fr}.tools label:first-child{grid-column:1/-1}}
+.p{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 20px;padding:20px 0;border-bottom:1px solid var(--line);scroll-margin-top:16px;align-items:start}
+.p h3{font-size:19px;line-height:1.25}.p p{margin:6px 0;max-width:68ch}.p small{font-size:14px;color:var(--soft);display:block}
+.p.now{background:light-dark(#fff6bf,#2c3788);box-shadow:0 0 0 10px light-dark(#fff6bf,#2c3788)}
+.no{padding:40px 0;font-size:18px}
+</style>
+<main class="w">
+<div class="tools">
+<label>Search titles and summaries<input id="q" type="search" placeholder="Try memory, legal or robot"></label>
+<label>Field<select id="f"></select></label>
+<label>Source<select id="o"><option value="">All sources</option><option>arXiv</option><option value="PubMed">Journals (PubMed)</option><option value="Conference">Conferences</option></select></label>
+<label>Order<select id="s"><option value="new">Newest first</option><option value="az">Title, A to Z</option></select></label>
+</div>
+<div class="chips"><button id="yu" aria-pressed="false">In Joshua Yu’s review</button><button id="code" aria-pressed="false">Code found</button><button id="sv" aria-pressed="false">Saved</button><button id="cp">Copy this list</button><button id="cl">Clear filters</button></div>
+<div class="bar" aria-live="polite"><b id="n"></b> <span id="jd"></span></div>
+<section id="list" aria-label="Papers"><p class="no">Loading papers…</p></section>
+</main>
+<style>.about{background:light-dark(#e9ecff,#151e5c);margin-top:48px;padding:40px 0}.about .w{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:28px}.about h2{font-size:24px}.about p{margin:8px 0}</style>
+<footer class="about"><div class="w">
+<div><h2>What’s included</h2><p>Through October 23, 2026, this covers every arXiv paper we could match with “ontolog” in the title, using a public copy of arXiv’s records.</p><p>It also covers journal papers indexed in PubMed with “ontology” or “ontologies” in the title, which lean toward health and biology. We skipped “gene ontology” titles, entries with no abstract, letters, and papers where the word was incidental.</p><p>After October 23, arXiv coverage is partial. Those papers come from the Lacuna research index, which focuses on AI, so don’t compare late months with earlier ones. A few papers come from conferences, and one is here because Yu’s article cites it.</p></div>
+<div><h2>How papers are tagged</h2><p>Claude wrote the tags and summaries from abstracts and short index descriptions, not from the full papers. Each paper gets one main job and one field, though many could fit two. Read the paper before you cite it.</p><p>“Code found” means a public repository turned up. Others may have code too.</p></div>
+<div><h2>Where the idea came from</h2><p>This map responds to Joshua Yu’s article, <a href="https://medium.com/@yu-joshua/the-ontology-renaissance-a-review-of-ontology-research-in-2026-9b8999ac9d78">The Ontology Renaissance</a>. The nine groups are our own. “Asks what exists” holds papers that use the word in its older, philosophical sense. The 11 papers his article references carry a filter of their own.</p></div>
+</div></footer>
+<script>{
+const J={build:['Gets built','The paper is about creating ontologies or the graphs that follow them'],describe:['Describes a field','Gives one field a shared vocabulary'],guide:['Guides agents','Shapes what an AI agent knows, remembers or may do'],find:['Finds answers','Improves search, retrieval and question answering'],train:['Trains models','Gives structure to training data or to what a model learns'],being:['Asks what exists','Uses “ontology” in its philosophical sense, about what is real or what a thing is'],reason:['Reasons with rules','Uses formal logic to reach or limit a conclusion'],tested:['Gets tested','The paper tests ontologies, their tools or how well models handle them'],check:['Checks the work','The ontology helps test or verify agents, models, documents or data']};
+const F={general:'General AI',health:'Health and biology',science:'Science and climate',business:'Business and IT',public:'Public services, law and education',industry:'Industry and engineering',robots:'Robotics and vision'};
+const $=i=>document.getElementById(i),K='onto26';let A=[],shown=[],lim=60;
+let S={q:'',f:'',o:'',s:'new',j:'',yu:false,code:false,sv:false,saved:[]};
+try{Object.assign(S,JSON.parse(localStorage.getItem(K)||'{}'))}catch(e){}
+const keep=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+const el=(t,p={},...k)=>{const e=Object.assign(document.createElement(t),p);e.append(...k);return e};
+const mon=m=>m.length>4?new Date(+m.slice(0,4),m.slice(5)-1,1).toLocaleDateString('en-US',{month:'long',year:'numeric'}):'2026, month not listed';
+const hit=p=>(!S.j||p.job===S.j)&&(!S.f||p.field===S.f)&&(!S.o||p.source===S.o)&&(!S.yu||p.in_review)&&(!S.code||p.code)&&(!S.sv||S.saved.includes(p.id))&&S.q.toLowerCase().split(/\s+/).every(w=>(p.title+' '+p.summary+' '+F[p.field]+' '+p.venue).toLowerCase().includes(w));
+const reset=()=>Object.assign(S,{q:'',f:'',o:'',j:'',yu:false,code:false,sv:false});
+function board(){$('board').replaceChildren(...Object.keys(J).sort((a,b)=>A.filter(p=>p.job===b).length-A.filter(p=>p.job===a).length).map(j=>{const ps=A.filter(p=>p.job===j);
+ const b=el('button',{onclick(){S.j=S.j===j?'':j;history.replaceState(null,'','#'+(S.j||'all'));draw()}},el('span',{textContent:J[j][0]}),el('span',{textContent:ps.length}),Object.assign(el('i'),{style:`width:${ps.length/1.06}%`}));b.dataset.j=j;
+ return el('div',{className:'row'},b,el('div',{className:'dots'},...ps.map(p=>{const d=el('button',{title:p.title,onmouseenter(){$('tip').textContent=p.title},onfocus(){$('tip').textContent=p.title},onclick(){go(p)}});d.setAttribute('aria-label',p.title);d.dataset.id=p.id;return d})))}))}
+function go(p){if(!hit(p)){reset();draw()}const at=shown.indexOf(p);if(at>=lim){lim=at+10;draw(1)}document.querySelectorAll('.now').forEach(e=>e.classList.remove('now'));const c=[...document.querySelectorAll('.p')].find(e=>e.dataset.id===p.id);c.classList.add('now');c.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+function card(p){const s=el('button',{onclick(){S.saved=S.saved.includes(p.id)?S.saved.filter(i=>i!==p.id):[...S.saved,p.id];if(S.sv)draw();else{mark();keep()}}});const mark=()=>{const o=S.saved.includes(p.id);s.textContent=o?'Saved':'Save';s.setAttribute('aria-pressed',o);s.setAttribute('aria-label',(o?'Remove from saved: ':'Save: ')+p.title);$('sv').textContent=`Saved (${S.saved.length})`};mark();
+ const a=el('a',{href:p.url,textContent:p.title,target:'_blank',rel:'noopener'});
+ const c=el('article',{className:'p'},el('div',{},el('h3',{},a),el('p',{textContent:p.summary}),el('small',{textContent:[J[p.job][0],F[p.field],p.venue,mon(p.month),p.code&&'Code found',p.in_review&&'In Yu’s review'].filter(Boolean).join(' · ')})),s);c.dataset.id=p.id;return c}
+function draw(more){if(!more)lim=60;for(const i of['q','f','o','s'])$(i).value=S[i];for(const i of['yu','code','sv'])$(i).setAttribute('aria-pressed',S[i]);
+ shown=A.filter(hit);if(S.s==='az')shown.sort((a,b)=>a.title.localeCompare(b.title));const ids=new Set(shown.map(p=>p.id)),all=shown.length===A.length;
+ document.querySelectorAll('.dots button').forEach(d=>{const o=ids.has(d.dataset.id);d.className=all?'':o?'on':'off'});
+ document.querySelectorAll('.row>button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.j===S.j));
+ $('n').textContent=shown.length+(shown.length===1?' paper':' papers');$('jd').textContent=S.j?J[S.j][0]+': '+J[S.j][1]+'.':'';$('sv').textContent=`Saved (${S.saved.length})`;
+ $('list').replaceChildren(...(shown.length?[...shown.slice(0,lim).map(card),...(shown.length>lim?[el('div',{className:'chips'},el('button',{textContent:`Show more (${shown.length-lim} left)`,onclick(){lim+=60;draw(1)}}))]:[])]:[el('p',{className:'no',textContent:S.sv&&!S.saved.length?'You haven’t saved any papers yet. Select Save on a paper to add it here.':'No papers match these filters. Try a shorter search or clear the filters.'})]));keep()}
+$('q').oninput=e=>{S.q=e.target.value;draw()};$('f').onchange=e=>{S.f=e.target.value;draw()};$('o').onchange=e=>{S.o=e.target.value;draw()};$('s').onchange=e=>{S.s=e.target.value;draw()};
+for(const i of['yu','code','sv'])$(i).onclick=()=>{S[i]=!S[i];draw()};
+$('cl').onclick=()=>{reset();history.replaceState(null,'','#all');draw()};
+$('cp').onclick=async()=>{const b=$('cp');try{await navigator.clipboard.writeText(shown.map(p=>`- [${p.title}](${p.url}): ${p.summary}`).join('\n'));b.textContent='Copied '+shown.length}catch(e){b.textContent='Copy was blocked'}setTimeout(()=>b.textContent='Copy this list',2000)};
+const hash=()=>{const h=location.hash.slice(1);if(J[h])S.j=h;else if(h==='all')S.j=''};
+$('f').append(el('option',{value:'',textContent:'All fields'}),...Object.entries(F).map(([v,t])=>el('option',{value:v,textContent:t})));
+addEventListener('hashchange',()=>{hash();draw()});
+fetch('papers.json').then(r=>{if(!r.ok)throw 0;return r.json()}).then(d=>{A=d;hash();board();draw()}).catch(()=>{$('list').replaceChildren(el('p',{className:'no',textContent:'The paper list didn’t load. Refresh the page to try again.'}))});
+}</script></body></html>
