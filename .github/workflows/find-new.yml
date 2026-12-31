@@ -1,0 +1,35 @@
+name: Find new papers
+on:
+  schedule:
+    - cron: "17 14 * * 1" # Mondays
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency:
+  group: find-new
+jobs:
+  find:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BRANCH: arxiv-candidates
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 scripts/find_new.py
+      - name: Save candidates to a branch and open a pull request
+        run: |
+          cat candidates/summary.md >> "$GITHUB_STEP_SUMMARY"
+          git add candidates
+          if git diff --cached --quiet; then echo "No changes since the last review."; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -c "$BRANCH"
+          git commit -m "Update arXiv candidates"
+          git push --force origin "$BRANCH"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            gh pr edit "$BRANCH" --body-file candidates/summary.md
+          elif ! gh pr create --base main --head "$BRANCH" --title "New arXiv papers to review" --body-file candidates/summary.md; then
+            echo "::warning::Candidates are on the $BRANCH branch, but the pull request wasn't created. In Settings > Actions > General, allow GitHub Actions to create pull requests."
+          fi
